@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(java -version 2>&1 || echo \"Java not found\")",
+      "Bash(/usr/libexec/java_home -V 2>&1)",
+      "Bash(brew install:*)",
+      "Bash(sudo ln:*)",
+      "Bash(jenv versions:*)",
+      "Bash(mkdir -p /Users/a58/Documents/code/study/JAVA/projects/spring-boot-demo && cd /Users/a58/Documents/code/study/JAVA/projects/spring-boot-demo && pwd)",
+      "Bash(mvn -N wrapper:wrapper 2>&1)",
+      "Bash(./mvnw spring-boot:run 2>&1)",
+      "Bash(which mvn:*)",
+      "Bash(curl -s http://localhost:8080/api/users | head -100)",
+      "Bash(cd /Users/a58/Documents/code/study/JAVA/basics/java-syntax/src && javac Lesson01_Variables.java && java Lesson01_Variables)",
+      "Bash(javac Lesson02_ControlFlow.java && java Lesson02_ControlFlow)",
+      "Bash(java -version 2>&1)",
+      "Bash(echo $SHELL && echo $0)",
+      "Bash(echo $PATH)",
+      "Bash(javac Lesson03_Inheritance.java)",
+      "Bash(java Lesson03_Inheritance)"
+    ]
+  }
+}

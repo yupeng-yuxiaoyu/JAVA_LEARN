@@ -1,0 +1,37 @@
+package com.example.demo;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+/**
+ * 全局异常处理器
+ * 捕获所有未被处理的异常，返回统一格式
+ */
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    /**
+     * 处理参数类型不匹配异常
+     * 例如：/users/abc（id 应该是数字）
+     */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Result<Void> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
+        return Result.error(400, "参数类型错误：" + e.getName());
+    }
+
+    /**
+     * 处理所有其他异常
+     * 兜底处理，防止暴露敏感信息
+     */
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public Result<Void> handleException(Exception e) {
+        // 开发环境可以打印日志
+        e.printStackTrace();
+        return Result.error(500, "服务器内部错误");
+    }
+}
