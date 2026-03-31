@@ -1,6 +1,6 @@
 # Java 学习进度追踪
 
-**最后更新：** 2026-03-25
+**最后更新：** 2026-03-31
 
 ---
 
@@ -10,12 +10,12 @@
 |---------|------|------|------|
 | A. Java 基础与核心 | 20% | 95% | 🟡 进行中 |
 | B. 数据库与持久化 | 20% | 15% | 🟡 进行中 |
-| C. 主流开发框架 (Spring) | 35% | 20% | 🟡 进行中 |
+| C. 主流开发框架 (Spring) | 35% | 30% | 🟡 进行中 |
 | D. 分布式与微服务架构 | 15% | 0% | ⏳ 未开始 |
 | E. 工程化与工具 | 5% | 50% | 🟡 进行中 |
 | F. 项目实战与架构设计 | 5% | 10% | 🟡 进行中 |
 
-**总体进度：** ~37%
+**总体进度：** ~42%
 
 ---
 
@@ -44,6 +44,9 @@
 | C.6 RESTful API 设计 | 2026-03-16 | 中高 | 完整 CRUD、注解使用、依赖注入 |
 | C.4 统一返回格式 | 2026-03-25 | 高 | Result 封装、code/msg/data 结构 |
 | C.4 全局异常处理 | 2026-03-25 | 高 | @RestControllerAdvice、@ExceptionHandler |
+| C.4 参数校验（DTO + @Valid）| 2026-03-31 | 高 | @NotBlank/@Email/@Size、校验注解触发时机 |
+| C.4 Spring 包扫描机制 | 2026-03-31 | 高 | @SpringBootApplication 组合注解、@ComponentScan |
+| C.4 DTO 设计原则 | 2026-03-31 | 高 | 防止过度绑定、场景分离、职责解耦 |
 
 ### B. 数据库与持久化
 
@@ -76,7 +79,7 @@
 
 | 缺口 | 严重程度 | 说明 | 计划解决 |
 |------|---------|------|---------|
-| Spring Boot 进阶 | 高 | 统一返回、异常处理、参数校验 | 下次 session |
+| Spring Security 认证授权 | 高 | 登录、获取用户身份 | 下次 session |
 
 ### 中优先级
 
@@ -96,25 +99,24 @@
 ## 📅 学习计划
 
 ### 下次 session
-1. **完成参数校验注解**
-   - User 实体添加 @NotBlank、@Email 等注解
-   - Controller 参数加 @Valid
-   - 全局异常处理校验失败
-
-2. **Spring Boot 进阶继续**
-   - 更多的校验场景
+1. **Spring Security 入门**
+   - 登录认证基础
+   - 从登录态获取用户身份
+   - 密码加密存储（BCrypt）
 
 ### 后续 session
 - Spring Boot + MyBatis 深入（动态 SQL、分页）
-- Spring Security 认证授权
+- 完整用户管理（注册、登录、改密码）
 
 ---
 
-## 📝 已创建项目
+## 📝 已创建项目/文件
 
-| 项目 | 路径 | 说明 |
-|------|------|------|
-| spring-boot-demo | `/projects/spring-boot-demo` | 第一个 Spring Boot 项目，用户管理 REST API |
+| 项目/文件 | 路径 | 说明 |
+|----------|------|------|
+| spring-boot-demo | `/projects/spring-boot-demo` | Spring Boot 项目，用户管理 REST API |
+| UserCreateDTO | `.../UserCreateDTO.java` | 创建用户 DTO，带校验注解 |
+| ChangePasswordDTO | `.../ChangePasswordDTO.java` | 改密码 DTO（练习） |
 | java-syntax | `/basics/java-syntax` | Java 核心语法练习代码 |
 | student-manager | `/basics/test/StudentManager.java` | 学生管理系统，集合框架练习 |
 | stream-practice | `/basics/test/StreamPractice.java` | Stream API 综合练习 |
@@ -140,4 +142,4 @@
 - [x] **M7**：掌握 Stream API 和 Lambda 表达式
 - [x] **M8**：连接 MySQL 数据库
 - [x] **M9**：完成 MyBatis 增删改查
-- [ ] **M10**：Spring Boot 进阶（统一返回✅、异常处理✅、参数校验进行中）
+- [x] **M10**：Spring Boot 进阶（统一返回✅、异常处理✅、参数校验✅）

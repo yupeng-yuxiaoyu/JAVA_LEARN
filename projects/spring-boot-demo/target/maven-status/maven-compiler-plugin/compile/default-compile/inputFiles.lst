@@ -1,6 +1,7 @@
 /Users/a58/Documents/code/study/JAVA/projects/spring-boot-demo/src/main/java/com/example/demo/UserMapper.java
 /Users/a58/Documents/code/study/JAVA/projects/spring-boot-demo/src/main/java/com/example/demo/GlobalExceptionHandler.java
 /Users/a58/Documents/code/study/JAVA/projects/spring-boot-demo/src/main/java/com/example/demo/UserService.java
+/Users/a58/Documents/code/study/JAVA/projects/spring-boot-demo/src/main/java/com/example/demo/UserCreateDTO.java
 /Users/a58/Documents/code/study/JAVA/projects/spring-boot-demo/src/main/java/com/example/demo/UserDBController.java
 /Users/a58/Documents/code/study/JAVA/projects/spring-boot-demo/src/main/java/com/example/demo/UserController.java
 /Users/a58/Documents/code/study/JAVA/projects/spring-boot-demo/src/main/java/com/example/demo/User.java

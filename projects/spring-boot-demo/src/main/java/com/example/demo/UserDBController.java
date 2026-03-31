@@ -1,7 +1,10 @@
 package com.example.demo;
 
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+
+import jakarta.validation.Valid;
 
 /**
  * 用户控制器 - 连接数据库版本
@@ -34,7 +37,11 @@ public class UserDBController {
     }
 
     @PostMapping
-    public Result<User> create(@RequestBody User user) {
+    public Result<User> create(@Valid @RequestBody UserCreateDTO dto) {
+        // 将 DTO 转换为 Entity
+        User user = new User();
+        user.setName(dto.getName());
+        user.setEmail(dto.getEmail());
         return Result.success(userService.create(user));
     }
 

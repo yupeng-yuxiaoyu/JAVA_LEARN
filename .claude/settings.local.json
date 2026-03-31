@@ -17,7 +17,13 @@
       "Bash(echo $SHELL && echo $0)",
       "Bash(echo $PATH)",
       "Bash(javac Lesson03_Inheritance.java)",
-      "Bash(java Lesson03_Inheritance)"
+      "Bash(java Lesson03_Inheritance)",
+      "WebFetch(domain:mvnrepository.com)",
+      "Bash(java -version)",
+      "Bash(jenv version:*)",
+      "Bash(jenv enable-plugin:*)",
+      "Bash(exec $SHELL -l)",
+      "Bash(xargs kill:*)"
     ]
   }
 }

@@ -1,6 +1,10 @@
 package com.example.demo;
 
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -12,6 +16,21 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    /**
+     * 处理 @Valid 校验失败异常
+     * 例如：name 为空、email 格式错误
+     */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Result<Void> handleValidation(MethodArgumentNotValidException e) {
+        // 获取第一个校验失败的字段和错误信息
+        FieldError fieldError = e.getBindingResult().getFieldError();
+        String message = fieldError != null
+            ? fieldError.getField() + ": " + fieldError.getDefaultMessage()
+            : "参数校验失败";
+        return Result.error(400, message);
+    }
 
     /**
      * 处理参数类型不匹配异常
