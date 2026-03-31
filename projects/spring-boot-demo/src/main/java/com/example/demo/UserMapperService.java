@@ -43,4 +43,8 @@ public class UserMapperService {
     public List<User> findByNameLike(String name) {
         return userMapper.findByNameLike(name);
     }
+
+    public User findByUsername(String name) {
+        return userMapper.findByUsername(name);
+    }
 }

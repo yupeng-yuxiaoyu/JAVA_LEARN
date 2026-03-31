@@ -43,6 +43,16 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * 处理业务异常
+     * 返回具体的错误码和错误信息
+     */
+    @ExceptionHandler(BusinessException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Result<Void> handleBusinessException(BusinessException e) {
+        return Result.error(e.getCode(), e.getMessage());
+    }
+
+    /**
      * 处理所有其他异常
      * 兜底处理，防止暴露敏感信息
      */

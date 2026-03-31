@@ -23,7 +23,17 @@
       "Bash(jenv version:*)",
       "Bash(jenv enable-plugin:*)",
       "Bash(exec $SHELL -l)",
-      "Bash(xargs kill:*)"
+      "Bash(xargs kill:*)",
+      "Bash(echo $JAVA_HOME)",
+      "Bash(brew --version)",
+      "Bash(brew search:*)",
+      "Bash(export PATH=\"/usr/local/opt/openjdk@17/bin:$PATH\")",
+      "Bash(export JAVA_HOME=\"/usr/local/opt/openjdk@17\")",
+      "Bash(echo \"JAVA_HOME: $JAVA_HOME\")",
+      "Bash(javac -version)",
+      "Bash(brew services:*)",
+      "Bash(mysql:*)",
+      "Bash(curl:*)"
     ]
   }
 }

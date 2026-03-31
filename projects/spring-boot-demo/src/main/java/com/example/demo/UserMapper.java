@@ -28,7 +28,7 @@ public interface UserMapper {
      * 插入用户
      * @Options(useGeneratedKeys=true) 返回自增主键
      */
-    @Insert("INSERT INTO user(name, email) VALUES(#{name}, #{email})")
+    @Insert("INSERT INTO user(name, email, password) VALUES(#{name}, #{email}, #{password})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(User user);
 
@@ -49,4 +49,10 @@ public interface UserMapper {
      */
     @Select("SELECT * FROM user WHERE name like CONCAT('%', #{name}, '%')")
     List<User> findByNameLike(String name);
+
+    /**
+     * 根据用户名精确查询（用于登录检查）
+     */
+    @Select("SELECT * FROM user WHERE name = #{name}")
+    User findByUsername(String name);
 }
