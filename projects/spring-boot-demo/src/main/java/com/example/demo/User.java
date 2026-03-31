@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 /**
@@ -11,5 +12,7 @@ public class User {
     private Long id;
     private String name;
     private String email;
-    private String password;  // 加密后的密码
+
+    @JsonIgnore  // 序列化时忽略，不返回给前端
+    private String password;
 }

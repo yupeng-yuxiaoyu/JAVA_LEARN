@@ -10,12 +10,12 @@
 |---------|------|------|------|
 | A. Java 基础与核心 | 20% | 95% | 🟡 进行中 |
 | B. 数据库与持久化 | 20% | 15% | 🟡 进行中 |
-| C. 主流开发框架 (Spring) | 35% | 30% | 🟡 进行中 |
+| C. 主流开发框架 (Spring) | 35% | 45% | 🟡 进行中 |
 | D. 分布式与微服务架构 | 15% | 0% | ⏳ 未开始 |
-| E. 工程化与工具 | 5% | 50% | 🟡 进行中 |
-| F. 项目实战与架构设计 | 5% | 10% | 🟡 进行中 |
+| E. 工程化与工具 | 5% | 70% | 🟡 进行中 |
+| F. 项目实战与架构设计 | 5% | 15% | 🟡 进行中 |
 
-**总体进度：** ~42%
+**总体进度：** ~48%
 
 ---
 
@@ -47,6 +47,13 @@
 | C.4 参数校验（DTO + @Valid）| 2026-03-31 | 高 | @NotBlank/@Email/@Size、校验注解触发时机 |
 | C.4 Spring 包扫描机制 | 2026-03-31 | 高 | @SpringBootApplication 组合注解、@ComponentScan |
 | C.4 DTO 设计原则 | 2026-03-31 | 高 | 防止过度绑定、场景分离、职责解耦 |
+| C.5 Spring Security Filter Chain | 2026-03-31 | 中高 | 类似中间件、请求拦截原理、SecurityFilterChain配置 |
+| C.5 BCrypt 密码加密 | 2026-03-31 | 高 | 单向加密、自动加盐、慢哈希防破解 |
+| C.5 登录认证实现 | 2026-03-31 | 中 | UserDetailsService、AuthenticationManager、Session管理 |
+| C.5 获取当前登录用户 | 2026-03-31 | 中 | SecurityContextHolder、ThreadLocal存储 |
+| C.5 自定义业务异常 | 2026-03-31 | 高 | BusinessException、错误码设计、统一异常处理 |
+| C.5 敏感数据过滤 | 2026-03-31 | 高 | @JsonIgnore、序列化时自动忽略密码 |
+| C.5 REST API 安全配置 | 2026-03-31 | 中 | 禁用CSRF、未认证返回401而非跳转 |
 
 ### B. 数据库与持久化
 
@@ -61,7 +68,10 @@
 | 主题 | 掌握日期 | 信心水平 | 关键理解点 |
 |------|---------|---------|-----------|
 | E.1 构建工具 Maven | 2026-03-16 | 中 | pom.xml 配置、编译运行 |
+| E.1 Maven 进阶 | 2026-03-31 | 中高 | 依赖管理、构建生命周期、mvn package |
 | E.3 Java 版本管理 (jenv) | 2026-03-23 | 高 | jenv 插件配置、export 插件启用、切换 Java 17 |
+| E.4 DevTools 热重启 | 2026-03-31 | 高 | spring-boot-devtools、开发时自动重启 |
+| E.5 数据库可视化工具 | 2026-03-31 | 中 | DBeaver安装、MySQL连接配置 |
 
 ---
 
@@ -79,7 +89,7 @@
 
 | 缺口 | 严重程度 | 说明 | 计划解决 |
 |------|---------|------|---------|
-| Spring Security 认证授权 | 高 | 登录、获取用户身份 | 下次 session |
+| Spring Security 权限控制 | 中 | 角色管理、@PreAuthorize | 下次 session |
 
 ### 中优先级
 
@@ -87,6 +97,7 @@
 |------|---------|------|---------|
 | Spring 原理深入 | 中 | IoC、AOP 原理 | 基础语法完成后 |
 | 多线程基础 | 中 | 线程创建、同步机制 | 后期学习 |
+| JWT Token 认证 | 中 | 前后端分离常用方式 | Session 掌握后 |
 
 ### 低优先级
 
@@ -94,19 +105,26 @@
 |------|---------|------|---------|
 | JVM 基础 | 低 | 内存模型、GC | 后期深入学习 |
 
+### ✅ 最近已解决
+
+| 缺口 | 解决日期 | 解决方式 |
+|------|---------|---------|
+| Spring Security 登录认证 | 2026-03-31 | 实现完整登录流程、Session管理、获取用户 |
+
 ---
 
 ## 📅 学习计划
 
 ### 下次 session
-1. **Spring Security 入门**
-   - 登录认证基础
-   - 从登录态获取用户身份
-   - 密码加密存储（BCrypt）
+1. **Spring Security 进阶**
+   - 登出接口（Logout）
+   - 改密码功能
+   - 角色权限控制（@PreAuthorize）
 
 ### 后续 session
+- JWT Token 认证（前后端分离常用）
 - Spring Boot + MyBatis 深入（动态 SQL、分页）
-- 完整用户管理（注册、登录、改密码）
+- 完整用户管理功能
 
 ---
 
@@ -117,6 +135,13 @@
 | spring-boot-demo | `/projects/spring-boot-demo` | Spring Boot 项目，用户管理 REST API |
 | UserCreateDTO | `.../UserCreateDTO.java` | 创建用户 DTO，带校验注解 |
 | ChangePasswordDTO | `.../ChangePasswordDTO.java` | 改密码 DTO（练习） |
+| SecurityConfig | `.../SecurityConfig.java` | Spring Security 配置类 |
+| BusinessException | `.../BusinessException.java` | 自定义业务异常 |
+| RegisterDTO | `.../RegisterDTO.java` | 注册 DTO |
+| LoginDTO | `.../LoginDTO.java` | 登录 DTO |
+| AuthService | `.../AuthService.java` | 认证服务（注册逻辑） |
+| AuthController | `.../AuthController.java` | 认证接口（注册/登录/获取用户） |
+| CustomUserDetailsService | `.../CustomUserDetailsService.java` | 用户详情服务 |
 | java-syntax | `/basics/java-syntax` | Java 核心语法练习代码 |
 | student-manager | `/basics/test/StudentManager.java` | 学生管理系统，集合框架练习 |
 | stream-practice | `/basics/test/StreamPractice.java` | Stream API 综合练习 |
@@ -143,3 +168,4 @@
 - [x] **M8**：连接 MySQL 数据库
 - [x] **M9**：完成 MyBatis 增删改查
 - [x] **M10**：Spring Boot 进阶（统一返回✅、异常处理✅、参数校验✅）
+- [x] **M11**：完成 Spring Security 登录认证（注册✅、登录✅、Session管理✅）
