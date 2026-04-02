@@ -1,6 +1,6 @@
 # Java 学习进度追踪
 
-**最后更新：** 2026-03-31
+**最后更新：** 2026-04-02
 
 ---
 
@@ -10,12 +10,12 @@
 |---------|------|------|------|
 | A. Java 基础与核心 | 20% | 95% | 🟡 进行中 |
 | B. 数据库与持久化 | 20% | 15% | 🟡 进行中 |
-| C. 主流开发框架 (Spring) | 35% | 45% | 🟡 进行中 |
+| C. 主流开发框架 (Spring) | 35% | 55% | 🟡 进行中 |
 | D. 分布式与微服务架构 | 15% | 0% | ⏳ 未开始 |
 | E. 工程化与工具 | 5% | 70% | 🟡 进行中 |
 | F. 项目实战与架构设计 | 5% | 15% | 🟡 进行中 |
 
-**总体进度：** ~48%
+**总体进度：** ~52%
 
 ---
 
@@ -54,6 +54,10 @@
 | C.5 自定义业务异常 | 2026-03-31 | 高 | BusinessException、错误码设计、统一异常处理 |
 | C.5 敏感数据过滤 | 2026-03-31 | 高 | @JsonIgnore、序列化时自动忽略密码 |
 | C.5 REST API 安全配置 | 2026-03-31 | 中 | 禁用CSRF、未认证返回401而非跳转 |
+| C.5 登出接口实现 | 2026-04-02 | 高 | request.logout()、Session清除原理 |
+| C.5 改密码功能 | 2026-04-02 | 高 | BCrypt matches验证、旧密码校验 |
+| C.5 权限控制基础 | 2026-04-02 | 高 | role字段、@PreAuthorize、hasRole表达式 |
+| C.5 AccessDeniedException处理 | 2026-04-02 | 高 | 403响应、全局异常处理扩展 |
 
 ### B. 数据库与持久化
 
@@ -89,7 +93,7 @@
 
 | 缺口 | 严重程度 | 说明 | 计划解决 |
 |------|---------|------|---------|
-| Spring Security 权限控制 | 中 | 角色管理、@PreAuthorize | 下次 session |
+| （暂无） | - | - | - |
 
 ### 中优先级
 
@@ -98,6 +102,7 @@
 | Spring 原理深入 | 中 | IoC、AOP 原理 | 基础语法完成后 |
 | 多线程基础 | 中 | 线程创建、同步机制 | 后期学习 |
 | JWT Token 认证 | 中 | 前后端分离常用方式 | Session 掌握后 |
+| 多角色权限设计 | 中 | 多表关联、复杂权限 | 单角色掌握后 |
 
 ### 低优先级
 
@@ -110,21 +115,22 @@
 | 缺口 | 解决日期 | 解决方式 |
 |------|---------|---------|
 | Spring Security 登录认证 | 2026-03-31 | 实现完整登录流程、Session管理、获取用户 |
+| Spring Security 权限控制 | 2026-04-02 | role字段、@PreAuthorize、AccessDeniedException处理 |
 
 ---
 
 ## 📅 学习计划
 
 ### 下次 session
-1. **Spring Security 进阶**
-   - 登出接口（Logout）
-   - 改密码功能
-   - 角色权限控制（@PreAuthorize）
+1. **JWT Token 认证**
+   - JWT 基本概念（Header.Payload.Signature）
+   - 无状态认证 vs Session 认证对比
+   - 实现 JWT 登录/验证
 
 ### 后续 session
-- JWT Token 认证（前后端分离常用）
+- 多角色权限设计（多表关联）
 - Spring Boot + MyBatis 深入（动态 SQL、分页）
-- 完整用户管理功能
+- 完整用户管理功能实战
 
 ---
 
@@ -140,8 +146,8 @@
 | RegisterDTO | `.../RegisterDTO.java` | 注册 DTO |
 | LoginDTO | `.../LoginDTO.java` | 登录 DTO |
 | AuthService | `.../AuthService.java` | 认证服务（注册逻辑） |
-| AuthController | `.../AuthController.java` | 认证接口（注册/登录/获取用户） |
-| CustomUserDetailsService | `.../CustomUserDetailsService.java` | 用户详情服务 |
+| AuthController | `.../AuthController.java` | 认证接口（注册/登录/获取用户/登出/改密码） |
+| CustomUserDetailsService | `.../CustomUserDetailsService.java` | 用户详情服务，从数据库加载角色 |
 | java-syntax | `/basics/java-syntax` | Java 核心语法练习代码 |
 | student-manager | `/basics/test/StudentManager.java` | 学生管理系统，集合框架练习 |
 | stream-practice | `/basics/test/StreamPractice.java` | Stream API 综合练习 |
@@ -169,3 +175,4 @@
 - [x] **M9**：完成 MyBatis 增删改查
 - [x] **M10**：Spring Boot 进阶（统一返回✅、异常处理✅、参数校验✅）
 - [x] **M11**：完成 Spring Security 登录认证（注册✅、登录✅、Session管理✅）
+- [x] **M12**：完成 Spring Security 进阶（登出✅、改密码✅、权限控制✅）
