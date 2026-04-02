@@ -51,4 +51,8 @@ public class UserMapperService {
     public int updatePassword(Long id, String password) {
         return userMapper.updatePassword(id, password);
     }
+
+    public void updateRefreshToken(Long id, String refreshToken) {
+        userMapper.updateRefreshToken(id, refreshToken);
+    }
 }

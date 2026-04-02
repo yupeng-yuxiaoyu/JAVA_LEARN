@@ -17,4 +17,7 @@ public class User {
     private String password;
 
     private String role;  // 用户角色：USER 或 ADMIN
+
+    @JsonIgnore  // 不返回给前端
+    private String refreshToken;  // Refresh Token（用于JWT认证）
 }

@@ -109,6 +109,68 @@ AccessDeniedException.class  // 获取类的 Class 对象（类字面常量）
 - `@ExceptionHandler(AccessDeniedException.class)` 告诉 Spring 捕获哪种异常
 - 反射机制的基础
 
+### 5. JWT Token 认证
+
+**JWT vs Session 对比：**
+
+| 特性 | Session | JWT |
+|------|---------|-----|
+| 存储位置 | 服务器内存 | 客户端 |
+| 扩展性 | 需共享 Session | 无状态，易扩展 |
+| 认证方式 | Cookie 携带 Session ID | Header: `Authorization: Bearer xxx` |
+
+**JWT 结构：**
+```
+Header.Payload.Signature
+eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0Iiwicm9sZSI6IlVTRVIifQ.xxx
+
+Payload 内容：
+{
+  "sub": "test",       // 用户名
+  "role": "USER",      // 角色
+  "iat": 1712345678,   // 创建时间
+  "exp": 1712345828    // 过期时间
+}
+```
+
+**双 Token 设计：**
+
+| Token | 有效期 | 用途 | 存储位置 |
+|-------|--------|------|---------|
+| Access Token | 15分钟 | 访问接口 | 客户端 |
+| Refresh Token | 7天 | 换新 Access Token | 客户端 + 数据库 |
+
+**关键代码：**
+
+```java
+// JwtService.java - 生成 Token
+public String generateAccessToken(String username, String role) {
+    return Jwts.builder()
+        .claims(Map.of("role", role))
+        .subject(username)
+        .expiration(new Date(System.currentTimeMillis() + 900000))
+        .signWith(getSigningKey())
+        .compact();
+}
+
+// JwtAuthenticationFilter.java - 验证 Token
+String token = authHeader.substring(7);  // 去掉 "Bearer "
+String username = jwtService.extractUsername(token);
+if (jwtService.isTokenValid(token, username)) {
+    // 设置用户身份
+}
+
+// SecurityConfig.java - 无状态模式
+.sessionManagement(session -> session
+    .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+)
+```
+
+**Refresh Token 安全机制：**
+- 存数据库，登出时删除
+- 刷新时验证是否在数据库中
+- 解决"Token 发出后难注销"的问题
+
 ---
 
 ## 编程练习
@@ -119,6 +181,9 @@ AccessDeniedException.class  // 获取类的 Class 对象（类字面常量）
 - 数据库加 role 字段
 - 实现权限控制 `@PreAuthorize("hasRole('ADMIN')")`
 - 处理 `AccessDeniedException` 返回 403
+- 实现 JWT 登录（返回 accessToken + refreshToken）
+- 实现 JWT 认证过滤器
+- 实现无状态认证（禁用 Session）
 
 **测试结果：**
 
@@ -129,6 +194,10 @@ AccessDeniedException.class  // 获取类的 Class 对象（类字面常量）
 | 改密码后新密码登录 | ✅ 成功 |
 | 普通用户访问管理员接口 | ✅ 返回 403 |
 | 管理员访问管理员接口 | ✅ 返回数据 |
+| JWT 登录 | ✅ 返回双 Token |
+| 带 Token 访问接口 | ✅ 正常返回 |
+| 不带 Token 访问 | ✅ 返回 401 |
+| JWT 登出 | ✅ 成功 |
 
 ---
 
@@ -154,11 +223,15 @@ AccessDeniedException.class  // 获取类的 Class 对象（类字面常量）
 | @PreAuthorize 注解使用 | 高 |
 | AccessDeniedException 处理 | 高 |
 | .class 类字面常量语法 | 中 |
+| JWT 结构与原理 | 高 |
+| Access Token / Refresh Token 双 Token 设计 | 高 |
+| JWT 过滤器实现 | 高 |
+| JWT 无状态认证 vs Session 认证 | 高 |
 
 ---
 
 ## 后续计划
 
-1. JWT Token 认证（前后端分离常用）
-2. 多角色多表设计（进阶）
-3. Spring Boot + MyBatis 深入（动态 SQL、分页）
+1. Spring Boot + MyBatis 深入（动态 SQL、分页）
+2. 多角色权限设计（多表关联）
+3. 完整用户管理功能实战

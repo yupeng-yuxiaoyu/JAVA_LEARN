@@ -10,12 +10,12 @@
 |---------|------|------|------|
 | A. Java 基础与核心 | 20% | 95% | 🟡 进行中 |
 | B. 数据库与持久化 | 20% | 15% | 🟡 进行中 |
-| C. 主流开发框架 (Spring) | 35% | 55% | 🟡 进行中 |
+| C. 主流开发框架 (Spring) | 35% | 65% | 🟡 进行中 |
 | D. 分布式与微服务架构 | 15% | 0% | ⏳ 未开始 |
 | E. 工程化与工具 | 5% | 70% | 🟡 进行中 |
 | F. 项目实战与架构设计 | 5% | 15% | 🟡 进行中 |
 
-**总体进度：** ~52%
+**总体进度：** ~55%
 
 ---
 
@@ -58,6 +58,9 @@
 | C.5 改密码功能 | 2026-04-02 | 高 | BCrypt matches验证、旧密码校验 |
 | C.5 权限控制基础 | 2026-04-02 | 高 | role字段、@PreAuthorize、hasRole表达式 |
 | C.5 AccessDeniedException处理 | 2026-04-02 | 高 | 403响应、全局异常处理扩展 |
+| C.5 JWT Token 认证 | 2026-04-02 | 高 | accessToken/refreshToken、无状态认证 |
+| C.5 JWT 过滤器 | 2026-04-02 | 高 | JwtAuthenticationFilter、Bearer Token解析 |
+| C.5 JWT 登出与刷新 | 2026-04-02 | 高 | refreshToken存储、注销机制 |
 
 ### B. 数据库与持久化
 
@@ -116,21 +119,22 @@
 |------|---------|---------|
 | Spring Security 登录认证 | 2026-03-31 | 实现完整登录流程、Session管理、获取用户 |
 | Spring Security 权限控制 | 2026-04-02 | role字段、@PreAuthorize、AccessDeniedException处理 |
+| JWT Token 认证 | 2026-04-02 | JwtService、JwtAuthenticationFilter、refreshToken机制 |
 
 ---
 
 ## 📅 学习计划
 
 ### 下次 session
-1. **JWT Token 认证**
-   - JWT 基本概念（Header.Payload.Signature）
-   - 无状态认证 vs Session 认证对比
-   - 实现 JWT 登录/验证
+1. **Spring Boot + MyBatis 深入**
+   - 动态 SQL（@SelectProvider、XML 配置）
+   - 分页查询实现
+   - 复杂关联查询
 
 ### 后续 session
 - 多角色权限设计（多表关联）
-- Spring Boot + MyBatis 深入（动态 SQL、分页）
 - 完整用户管理功能实战
+- 项目部署与 CI/CD
 
 ---
 
@@ -148,6 +152,10 @@
 | AuthService | `.../AuthService.java` | 认证服务（注册逻辑） |
 | AuthController | `.../AuthController.java` | 认证接口（注册/登录/获取用户/登出/改密码） |
 | CustomUserDetailsService | `.../CustomUserDetailsService.java` | 用户详情服务，从数据库加载角色 |
+| JwtService | `.../JwtService.java` | JWT 工具类（生成、验证、解析 Token） |
+| JwtAuthenticationFilter | `.../JwtAuthenticationFilter.java` | JWT 认证过滤器 |
+| TokenResponse | `.../TokenResponse.java` | Token 响应对象 |
+| TokenRefreshRequest | `.../TokenRefreshRequest.java` | Token 刷新请求对象 |
 | java-syntax | `/basics/java-syntax` | Java 核心语法练习代码 |
 | student-manager | `/basics/test/StudentManager.java` | 学生管理系统，集合框架练习 |
 | stream-practice | `/basics/test/StreamPractice.java` | Stream API 综合练习 |
@@ -176,3 +184,4 @@
 - [x] **M10**：Spring Boot 进阶（统一返回✅、异常处理✅、参数校验✅）
 - [x] **M11**：完成 Spring Security 登录认证（注册✅、登录✅、Session管理✅）
 - [x] **M12**：完成 Spring Security 进阶（登出✅、改密码✅、权限控制✅）
+- [x] **M13**：完成 JWT Token 认证（登录✅、访问✅、刷新✅、登出✅）

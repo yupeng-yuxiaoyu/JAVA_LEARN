@@ -61,4 +61,10 @@ public interface UserMapper {
      */
     @Update("UPDATE user SET password = #{password} WHERE id = #{id}")
     int updatePassword(Long id, String password);
+
+    /**
+     * 更新 Refresh Token
+     */
+    @Update("UPDATE user SET refresh_token = #{refreshToken} WHERE id = #{id}")
+    int updateRefreshToken(Long id, String refreshToken);
 }

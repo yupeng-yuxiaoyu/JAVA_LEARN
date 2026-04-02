@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * 认证服务 - 处理注册、登录等业务逻辑
+ * JWT 模式：管理 Refresh Token
  */
 @Service
 public class AuthService {
@@ -18,34 +19,60 @@ public class AuthService {
     }
 
     /**
+     * 根据用户名查找用户
+     */
+    public User findByUsername(String username) {
+        return userService.findByUsername(username);
+    }
+
+    /**
      * 用户注册
-     * 1. 检查用户名是否已存在
-     * 2. 加密密码
-     * 3. 创建用户
      */
     public User register(RegisterDTO dto) {
-        // 检查用户名是否已存在
         User existingUser = userService.findByUsername(dto.getUsername());
         if (existingUser != null) {
-            throw BusinessException.usernameExists();  // 使用业务异常
+            throw BusinessException.usernameExists();
         }
 
-        // 创建用户，密码加密
         User user = new User();
         user.setName(dto.getUsername());
         user.setEmail(dto.getEmail());
-        user.setPassword(passwordEncoder.encode(dto.getPassword()));  // 加密！
-        user.setRole("USER");  // 默认角色
+        user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        user.setRole("USER");
 
         return userService.create(user);
     }
 
     /**
+     * 存储 Refresh Token
+     */
+    public void saveRefreshToken(Long userId, String refreshToken) {
+        userService.updateRefreshToken(userId, refreshToken);
+    }
+
+    /**
+     * 验证 Refresh Token 是否有效
+     */
+    public boolean validateRefreshToken(Long userId, String refreshToken) {
+        User user = userService.findById(userId);
+        if (user == null || user.getRefreshToken() == null) {
+            return false;
+        }
+        return user.getRefreshToken().equals(refreshToken);
+    }
+
+    /**
+     * 登出：清除 Refresh Token
+     */
+    public void logout(String username) {
+        User user = userService.findByUsername(username);
+        if (user != null) {
+            userService.updateRefreshToken(user.getId(), null);
+        }
+    }
+
+    /**
      * 修改密码
-     * 1. 检查用户名是否存在
-     * 2. 检查旧密码是否正确
-     * 3. 加密新密码
-     * 4. 更新密码
      */
     public void changePassword(String username, ChangePasswordDTO dto) {
         User user = userService.findByUsername(username);
@@ -53,12 +80,10 @@ public class AuthService {
             throw BusinessException.userNotFound();
         }
 
-        // 检查旧密码是否正确
         if (!passwordEncoder.matches(dto.getOldPassword(), user.getPassword())) {
             throw BusinessException.invalidPassword();
         }
 
-        // 加密新密码
         String newPassword = passwordEncoder.encode(dto.getNewPassword());
         userService.updatePassword(user.getId(), newPassword);
     }

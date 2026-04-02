@@ -3,18 +3,14 @@ package com.example.demo;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.web.bind.annotation.*;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
-import jakarta.servlet.ServletException;
 
 /**
  * 认证控制器 - 处理注册、登录等接口
+ * JWT 模式：登录返回 Token，不使用 Session
  */
 @RestController
 @RequestMapping("/api/users")
@@ -22,10 +18,12 @@ public class AuthController {
 
     private final AuthService authService;
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
-    public AuthController(AuthService authService, AuthenticationManager authenticationManager) {
+    public AuthController(AuthService authService, AuthenticationManager authenticationManager, JwtService jwtService) {
         this.authService = authService;
         this.authenticationManager = authenticationManager;
+        this.jwtService = jwtService;
     }
 
     /**
@@ -40,24 +38,73 @@ public class AuthController {
     }
 
     /**
-     * 用户登录
+     * 用户登录（JWT 模式）
      * POST /api/users/login
+     * 返回 Access Token 和 Refresh Token
      */
     @PostMapping("/login")
-    public Result<String> login(@Valid @RequestBody LoginDTO dto, HttpServletRequest request) {
-        UsernamePasswordAuthenticationToken token =
+    public Result<TokenResponse> login(@Valid @RequestBody LoginDTO dto) {
+        // 1. 验证用户名密码
+        UsernamePasswordAuthenticationToken authToken =
             new UsernamePasswordAuthenticationToken(dto.getUsername(), dto.getPassword());
+        Authentication auth = authenticationManager.authenticate(authToken);
 
-        Authentication auth = authenticationManager.authenticate(token);
+        // 2. 获取用户信息
+        User user = authService.findByUsername(dto.getUsername());
 
-        SecurityContext context = SecurityContextHolder.createEmptyContext();
-        context.setAuthentication(auth);
-        SecurityContextHolder.setContext(context);
+        // 3. 生成 JWT Token
+        String accessToken = jwtService.generateAccessToken(user.getName(), user.getRole());
+        String refreshToken = jwtService.generateRefreshToken(user.getName());
 
-        HttpSession session = request.getSession(true);
-        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
+        // 4. 存储 Refresh Token（用于注销和刷新验证）
+        authService.saveRefreshToken(user.getId(), refreshToken);
 
-        return Result.success("登录成功");
+        // 5. 返回 Token
+        return Result.success(new TokenResponse(accessToken, refreshToken));
+    }
+
+    /**
+     * 刷新 Token
+     * POST /api/users/refresh
+     * 用 Refresh Token 换新的 Access Token
+     */
+    @PostMapping("/refresh")
+    public Result<TokenResponse> refresh(@RequestBody TokenRefreshRequest request) {
+        String refreshToken = request.getRefreshToken();
+
+        // 1. 从 Token 解析用户名
+        String username = jwtService.extractUsername(refreshToken);
+
+        // 2. 验证 Refresh Token
+        User user = authService.findByUsername(username);
+        if (user == null || !jwtService.isTokenValid(refreshToken, username)) {
+            return Result.error(401, "Token 无效");
+        }
+
+        // 3. 验证 Refresh Token 是否在数据库中（防止被盗用）
+        if (!authService.validateRefreshToken(user.getId(), refreshToken)) {
+            return Result.error(401, "Token 已失效");
+        }
+
+        // 4. 生成新的 Access Token
+        String newAccessToken = jwtService.generateAccessToken(user.getName(), user.getRole());
+
+        return Result.success(new TokenResponse(newAccessToken, refreshToken));
+    }
+
+    /**
+     * 登出（JWT 模式）
+     * POST /api/users/logout
+     * 删除数据库中的 Refresh Token
+     */
+    @PostMapping("/logout")
+    public Result<String> logout() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.isAuthenticated()) {
+            String username = auth.getName();
+            authService.logout(username);
+        }
+        return Result.success("登出成功");
     }
 
     /**
@@ -66,32 +113,24 @@ public class AuthController {
      */
     @GetMapping("/me")
     public Result<String> getCurrentUser() {
-        // 从 SecurityContextHolder 获取当前用户
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-
         if (auth == null || !auth.isAuthenticated()) {
             return Result.error(401, "未登录");
         }
-
-        String username = auth.getName();  // 获取用户名
+        String username = auth.getName();
         return Result.success("当前用户: " + username);
-    }
-
-    /**登出接口 */
-    @PostMapping("/logout")
-    public Result<String> logout(HttpServletRequest request) throws ServletException {
-
-        request.logout(); 
-        return Result.success("登出成功");
     }
 
     /**
      * 改密码
+     * POST /api/users/change-password
      */
-
     @PostMapping("/change-password")
     public Result<String> changePassword(@Valid @RequestBody ChangePasswordDTO dto) {
-        authService.changePassword(SecurityContextHolder.getContext().getAuthentication().getName(), dto);
-        return Result.success("密码修改成功");
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        authService.changePassword(auth.getName(), dto);
+        // 改密码后清除 Refresh Token，强制重新登录
+        authService.logout(auth.getName());
+        return Result.success("密码修改成功，请重新登录");
     }
 }
