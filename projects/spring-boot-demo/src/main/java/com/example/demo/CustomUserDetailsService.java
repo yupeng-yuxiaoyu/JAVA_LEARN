@@ -37,7 +37,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         return User.builder()
                 .username(user.getName())
                 .password(user.getPassword())  // 已加密的密码
-                .roles("USER")  // 用户角色
+                .roles(user.getRole())  // 从数据库读取角色
                 .build();
     }
 }

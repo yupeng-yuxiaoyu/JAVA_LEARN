@@ -47,4 +47,8 @@ public class UserMapperService {
     public User findByUsername(String name) {
         return userMapper.findByUsername(name);
     }
+
+    public int updatePassword(Long id, String password) {
+        return userMapper.updatePassword(id, password);
+    }
 }

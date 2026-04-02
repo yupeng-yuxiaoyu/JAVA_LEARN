@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
+import jakarta.servlet.ServletException;
 
 /**
  * 认证控制器 - 处理注册、登录等接口
@@ -74,5 +75,23 @@ public class AuthController {
 
         String username = auth.getName();  // 获取用户名
         return Result.success("当前用户: " + username);
+    }
+
+    /**登出接口 */
+    @PostMapping("/logout")
+    public Result<String> logout(HttpServletRequest request) throws ServletException {
+
+        request.logout(); 
+        return Result.success("登出成功");
+    }
+
+    /**
+     * 改密码
+     */
+
+    @PostMapping("/change-password")
+    public Result<String> changePassword(@Valid @RequestBody ChangePasswordDTO dto) {
+        authService.changePassword(SecurityContextHolder.getContext().getAuthentication().getName(), dto);
+        return Result.success("密码修改成功");
     }
 }

@@ -28,7 +28,7 @@ public interface UserMapper {
      * 插入用户
      * @Options(useGeneratedKeys=true) 返回自增主键
      */
-    @Insert("INSERT INTO user(name, email, password) VALUES(#{name}, #{email}, #{password})")
+    @Insert("INSERT INTO user(name, email, password, role) VALUES(#{name}, #{email}, #{password}, #{role})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(User user);
 
@@ -55,4 +55,10 @@ public interface UserMapper {
      */
     @Select("SELECT * FROM user WHERE name = #{name}")
     User findByUsername(String name);
+
+    /**
+     * 修改密码
+     */
+    @Update("UPDATE user SET password = #{password} WHERE id = #{id}")
+    int updatePassword(Long id, String password);
 }

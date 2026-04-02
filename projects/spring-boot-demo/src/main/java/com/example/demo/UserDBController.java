@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -19,6 +20,7 @@ public class UserDBController {
         this.userService = userService;
     }
 
+    @PreAuthorize("hasRole('ADMIN')")  // 只有管理员可以访问
     @GetMapping
     public Result<List<User>> findAll() {
         return Result.success(userService.findAll());

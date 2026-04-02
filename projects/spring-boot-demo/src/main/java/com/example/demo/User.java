@@ -15,4 +15,6 @@ public class User {
 
     @JsonIgnore  // 序列化时忽略，不返回给前端
     private String password;
+
+    private String role;  // 用户角色：USER 或 ADMIN
 }
